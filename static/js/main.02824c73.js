@@ -58,9 +58,9 @@ ${j}`:"",L=`${w}${S}${m?`
 ${m}`:""}${d?`
 
 以下是你们更早对话的摘要（不是用户的原话，仅供参考）：
-${d.text}`:""}${_}`,E=c&&f.t0.getState().recall?await ex(c.id):[],T=c&&f.t0.getState().recall?F(E,c,r.question.content):{hits:[],stats:{sessions:0,rounds:0,exact:0,returned:0}},M=T.hits,N=/(第一次|最早|最初|初次|什么时候|哪天|哪一天)/.test(r.question.content),D=/(第一次|最开始|最早|最初|初次|什么时候开始|哪天开始)/.test(r.question.content)&&1===M.length&&T.stats.exact>0?`本地检索覆盖了 ${T.stats.sessions} 个篇章、${T.stats.rounds} 轮；其中【${M[0].date}】是时间最早的一条精确命中，没有更早的正文记录。可以直接把它当作第一次出现。`:"",P=M.length>0?[D,`回答时只使用下面明确出现的日期和事实；如果下面没有你要的日期或细节，就说记不清，不要编造。
+${d.text}`:""}${_}`,E=c&&f.t0.getState().recall?await ex(c.id):[],T=c&&f.t0.getState().recall?F(E,c,r.question.content):{hits:[],stats:{sessions:0,rounds:0,exact:0,returned:0}},M=T.hits,N=/(第一次|最早|最初|初次|什么时候|哪天|哪一天)/.test(r.question.content),D=/(第一次|最开始|最早|最初|初次|什么时候开始|哪天开始)/.test(r.question.content)&&1===M.length&&T.stats.exact>0?`本地检索覆盖了 ${T.stats.sessions} 个篇章、${T.stats.rounds} 轮正文记录；其中【${M[0].date}】是时间最早的一条精确命中，没有更早的正文记录。因此在本地记录中，第一次就是【${M[0].date}】。`:"",P=M.length>0?[D,`回答时，日期和事实只依据下面明确出现的内容，不要编造。
 
-以下是可能与当前话题相关的过往对话（本地检索，可能不准确，仅供参考，不是当前对话的原文）：
+以下是本地检索到的相关旧对话（按时间排序，仅供核对）：
 ${M.map(e=>e.proactive?`【${e.date}】
 他主动说：${e.assistant}`:e.user?`【${e.date}】
 用户：${e.user}
