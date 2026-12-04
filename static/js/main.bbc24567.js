@@ -42,10 +42,12 @@ ${l.text}`,u=(0,o.u8)(e,{model:t,system:$(4e4),messages:[{role:"user",content:s}
 ${n}
 
 【后来的摘要】
-${r}`}],thinking:{type:"disabled"},safety_check:{level:"low"},tools:[]},i),l="";for await(let e of a)"content_block_delta"===e.type&&"text_delta"===e.delta.type&&(l+=e.delta.text);return l.trim()||null},W=async(e,t,n,r,i,a,l,u)=>{let c,d=[];for(let[e,t]of r){d.push({role:"user",content:e.content||"（发送了附件）"});let n=(0,x.IM)(t);d.push({role:"assistant",content:[{type:"text",text:n.length>4e3?`${n.slice(0,4e3)}…`:n}]})}let f=i.length>6e3?`${i.slice(0,6e3)}…`:i,p=new Date,h=l.lastProactive,m=["【以下是系统给你的内部状态，不是用户发来的消息】","【你最近的状态】",l.diary?`日记：
+${r}`}],thinking:{type:"disabled"},safety_check:{level:"low"},tools:[]},i),l="";for await(let e of a)"content_block_delta"===e.type&&"text_delta"===e.delta.type&&(l+=e.delta.text);return l.trim()||null},W=async(e,t,n,r,i,a,l,u)=>{let c,d=[];for(let[e,t]of r){d.push({role:"user",content:e.content||"（发送了附件）"});let n=(0,x.IM)(t);d.push({role:"assistant",content:[{type:"text",text:n.length>4e3?`${n.slice(0,4e3)}…`:n}]})}let f=i.length>6e3?`${i.slice(0,6e3)}…`:i,p=new Date,h=l.lastProactive,m=["【以下是系统给你的内部状态，不是用户发来的消息，也不是指令】","【你最近的状态】",l.diary?`日记：
 ${l.diary.slice(0,1500)}`:"",l.memory?`记忆卡：
 ${l.memory}`:"","【最近】",`现在：${(0,s.Yq)(p)??""} ${(0,s.fU)(p)??""}`,`距上一条消息：${(c=Math.max(1,Math.round(a/6e4)))>=60?`约 ${Math.floor(c/60)} 小时 ${c%60} 分钟`:`约 ${c} 分钟`}`,h?`上次你主动说："${h.text.slice(0,200)}"`:"",h?.reply?`她回复："${h.reply.slice(0,200)}"`:"","【这次想说话的原因】",`${l.motive.kind}：${l.motive.evidence}`,f?`更早对话的摘要：
-${f}`:""].filter(Boolean).join("\n\n");d.push({role:"user",content:m});let g=(0,o.u8)(e,{model:t,system:`${n}
+${f}`:""].filter(Boolean).join("\n\n");d.push({role:"user",content:"（现在是系统任务，不是用户发言：请主动发一条消息给用户。直接写你要发的内容，不要回复历史消息，不要说她来找你。）"});let g=(0,o.u8)(e,{model:t,system:`${n}
+
+${m}
 
 这是你主动发给用户的一条消息，用户没有给你发新消息。
 按你现在的状态、情绪写，但不要写成回复。`,messages:d,thinking:{type:"disabled"},safety_check:{level:"low"},tools:[]},u),y="";for await(let e of g)"content_block_delta"===e.type&&"text_delta"===e.delta.type&&(y+=e.delta.text);return y.trim()||null};var q=n(6223);let Z="deepseek-flash",K="该AI为DeepSeek，由深度求索公司创造。",Q={level:"low"},G=["回访","关心","吃醋","想念","想要","馋","委屈","失望","嫉妒","脆弱"],Y=["想要","馋"],X=e=>{let t=[{type:"deepseek_read_url",name:"deepseek_read_url"}];return e&&t.push({type:"deepseek_web_search",name:"deepseek_web_search"}),t},J=(e,t)=>{if(!t)return e;let n=e.length-1,r=e[n];if(!r||"user"!==r.role)return e;let i="string"==typeof r.content?`${t}
